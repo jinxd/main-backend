@@ -1,5 +1,6 @@
 """Build the dedicated jinxd.net site or an offline review copy."""
 from pathlib import Path
+from guides import guides
 import hashlib, os, re, shutil, sys
 
 base = Path(__file__).resolve().parent
@@ -79,15 +80,17 @@ def extract(route,start,end):
     html=(src/route).read_text()
     return html[html.index(start):html.index(end,html.index(start))]
 
+guides(page)
+
 detail(0,'''<h2>Checking a server</h2><p>Pick a command or URL and tell ContainEye what the result should look like. You can run that check from a widget or a Shortcut. If something fails, open a terminal and check the logs.</p>
 <p><a href="/thoughts/containeye-codex-update">How I rebuilt the terminal</a></p>''',
-[('App Store','https://apps.apple.com/us/app/containeye-terminal-docker/id6741063706'),('GitHub','https://github.com/jinxd/ContainEye'),('Privacy','/containeye/privacy')],
+[('Server guide','/containeye/guide'),('App Store','https://apps.apple.com/us/app/containeye-terminal-docker/id6741063706'),('GitHub','https://github.com/jinxd/ContainEye'),('Privacy','/containeye/privacy')],
 extract('containeye/index','<div class="subnav">','</div>')+'</div>')
 
 detail(1,'''<h2>Tomato pasta for two</h2><p>Here’s an example. Check things off as you shop.</p>''' +
 ''.join(f'<label><input type="checkbox"> {line}</label>' for line in ['250 g spaghetti','2 cans of tomatoes','Garlic','Fresh basil','Parmesan'])+
 '''<p>Cook the pasta. Soften the garlic in olive oil, add the tomatoes and simmer. Toss with the pasta and finish with basil and Parmesan.</p>''',
-[('App Store','https://apps.apple.com/de/app/the-recipes-app/id6745904570'),('Web app','https://recipes.jinxd.net'),('Privacy','/recipes/privacy'),('Terms','/recipes/terms')])
+[('Recipes guide','/recipes/guide'),('App Store','https://apps.apple.com/de/app/the-recipes-app/id6745904570'),('Web app','https://recipes.jinxd.net'),('Privacy','/recipes/privacy'),('Terms','/recipes/terms')])
 
 detail(2,'''<p>The original App Store link may be unavailable.</p><h2>A bet, for example</h2>
 <p>“We’ll make the last train.”</p><p>One pizza says we won’t.</p>

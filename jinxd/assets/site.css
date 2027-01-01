@@ -77,3 +77,7 @@ footer{margin-top:52px}
 }
 @media(max-width:370px){nav,footer{font-size:.78rem;gap:9px}.brand img{width:26px}.intro h1{font-size:3.05rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+.text li+li{margin-top:.65em}
+.text figure{margin:2rem auto;max-width:390px}
+.text figure img{width:100%;max-width:none;margin:0;border-radius:16px}
+.text figcaption{font-size:.92rem;color:var(--muted);margin:10px 0}
