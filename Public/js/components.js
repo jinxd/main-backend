@@ -7,10 +7,6 @@
 
     /* ---------------- host branding ---------------- */
 
-    // Brand the site per host:
-    //   hannesnagel.com -> Hannes (original)
-    //   chaaarlie.com   -> Charlie (transitional)
-    //   jinxd.net       -> Jinxd (current; no Hannes/Charlie mentions)
     function hostSuffix(host, suffix) {
         return host === suffix || host.slice(-(suffix.length + 1)) === '.' + suffix;
     }
@@ -18,26 +14,18 @@
         host = host || '';
         if (hostSuffix(host, 'jinxd.net')) return 'jinxd';
         if (hostSuffix(host, 'chaaarlie.com')) return 'charlie';
-        return 'hannes';
+        return 'jinxd';
     }
 
     var siteBrand = brandFor(window.location.hostname);
 
     var BRAND = {
-        hannes: {
-            name: 'Hannes Nagel',
-            mark: 'hn.',
-            label: 'hannesnagel home',
-            mailDomain: 'hannesnagel.com',
-            mastodon: 'https://mastodon.social/@hannesmnagel',
-            github: 'https://github.com/jinxd'
-        },
         charlie: {
             name: 'Charlie Nagel',
             mark: 'cn.',
             label: 'chaaarlie home',
             mailDomain: 'chaaarlie.com',
-            mastodon: 'https://mastodon.social/@hannesmnagel',
+            mastodon: 'https://woof.tech/@jinxd',
             github: 'https://github.com/jinxd'
         },
         jinxd: {
@@ -49,88 +37,6 @@
             github: 'https://github.com/jinxd'
         }
     };
-
-    function applyHostBranding() {
-        var brand = BRAND[siteBrand];
-        if (!brand || siteBrand === 'hannes') {
-            return;
-        }
-        // document title + meta description / og tags
-        var rename = function (s) {
-            if (siteBrand === 'jinxd') {
-                return s
-                    .replace(/https?:\/\/mastodon\.social\/@hannesmnagel/g, 'https://woof.tech/@jinxd')
-                    .replace(/Hannes Nagel/g, 'Jinxd')
-                    .replace(/Hannes/g, 'Jinxd')
-                    .replace(/contact@hannesnagel\.com/g, 'fuckyou@jinxd.net')
-                    .replace(/hannesnagel\.com/g, 'jinxd.net')
-                    .replace(/hannesmnagel/g, 'jinxd')
-                    .replace(/hannesnagel/g, 'jinxd');
-            }
-            return s
-                .replace(/Hannes Nagel/g, 'Charlie Nagel')
-                .replace(/Hannes/g, 'Charlie')
-                .replace(/hannesnagel/g, 'chaaarlie');
-        };
-        if (document.title) {
-            document.title = rename(document.title);
-        }
-        var metas = document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[property="og:url"], meta[property="og:image"]');
-        for (var i = 0; i < metas.length; i++) {
-            var c = metas[i].getAttribute('content');
-            if (c) {
-                metas[i].setAttribute('content', rename(c));
-            }
-        }
-        // links - rewrite hrefs that point at the old identity (mailto: and any
-        // other hannesnagel/hannesmnagel URL) so nothing on this host reveals it
-        var links = document.querySelectorAll('a[href]');
-        for (var m = 0; m < links.length; m++) {
-            var h = links[m].getAttribute('href');
-            if (h && (h.indexOf('hannesnagel') !== -1 || h.indexOf('hannesmnagel') !== -1)) {
-                links[m].setAttribute('href', rename(h));
-            }
-        }
-        if (document.title) {
-            document.title = rename(document.title);
-        }
-        var metas = document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[property="og:url"], meta[property="og:image"]');
-        for (var i = 0; i < metas.length; i++) {
-            var c = metas[i].getAttribute('content');
-            if (c) {
-                metas[i].setAttribute('content', rename(c));
-            }
-        }
-        // links - rewrite hrefs that point at the old domain (mailto: and any
-        // other hannesnagel.com URL) so nothing on chaaarlie.com reveals it
-        var links = document.querySelectorAll('a[href]');
-        for (var m = 0; m < links.length; m++) {
-            var h = links[m].getAttribute('href');
-            if (h && h.indexOf('hannesnagel') !== -1) {
-                links[m].setAttribute('href', rename(h));
-            }
-        }
-        // visible text: walk text nodes, skip script/style
-        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-            acceptNode: function (n) {
-                var el = n.parentElement;
-                if (!el || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') {
-                    return NodeFilter.FILTER_REJECT;
-                }
-                return NodeFilter.FILTER_ACCEPT;
-            }
-        });
-        var nodes = [];
-        var node;
-        while ((node = walker.nextNode())) {
-            nodes.push(node);
-        }
-        for (var j = 0; j < nodes.length; j++) {
-            if (nodes[j].nodeValue.indexOf('Hannes') !== -1 || nodes[j].nodeValue.indexOf('hannesnagel') !== -1 || nodes[j].nodeValue.indexOf('hannesmnagel') !== -1) {
-                nodes[j].nodeValue = rename(nodes[j].nodeValue);
-            }
-        }
-    }
 
     /* ---------------- nav + footer ---------------- */
 
@@ -599,7 +505,12 @@
     /* ---------------- init ---------------- */
 
     function init() {
-        applyHostBranding();
+        // Preserve the established host-specific display of the provider name.
+        var provider = document.querySelector('[data-provider-name]');
+        if (provider && (hostSuffix(window.location.hostname, 'jinxd.net') ||
+                         hostSuffix(window.location.hostname, 'chaaarlie.com'))) {
+            provider.textContent = BRAND[siteBrand].name;
+        }
         renderNav();
         renderFooter();
         setupReveals();

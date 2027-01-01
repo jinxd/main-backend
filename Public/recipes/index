@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0b0514">
-    <title>The Recipes App: Hannes Nagel</title>
+    <title>The Recipes App: Jinxd</title>
     <meta name="description" content="The Recipes App: collect recipes, organize them, and keep shopping lists in sync across iPhone and the web.">
     <link rel="stylesheet" href="/css/neon.css">
 </head>
@@ -20,7 +20,7 @@
             <p class="lead">Store recipes, sync shopping lists, stop losing scraps of paper.</p>
             <div class="cta-buttons">
                 <a href="https://apps.apple.com/de/app/the-recipes-app/id6745904570" class="nav-link">Get it on the App Store</a>
-                <a href="https://recipes.hannesnagel.com" class="nav-link">Open the web app</a>
+                <a href="https://recipes.jinxd.net" class="nav-link">Open the web app</a>
             </div>
 
             <div class="kitchen" aria-label="Example recipe and shopping list">
