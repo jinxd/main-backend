@@ -16,3 +16,4 @@ The listing for 6763559466 returned 404 during review. The original URL remains 
 - processes.webp is cropped from ContainEye screenshots/Servers-Detail.png between the hardware summary and process rows. No host or process identifiers are shown.
 - add.webp and shopping.webp are UI crops from the third and fifth English iPhone screenshots of [The Recipes App](https://apps.apple.com/us/app/id6745904570).
 - Controls checked against the iPhone app source in ServerDetailView, ServerTestView, ServerTestDetail, AddNewContent, AddingNewRecipeFromImageView, CreateRecipeButton, RecipeQuickActionRowView, AddingNewShoppingListView, ShoppingListView and ShoppingListItemView.
+- create.webp and verdict.webp are cropped from 02-create.png and 04-settle.png in the same i-told-you-so screenshot set. Checked against HomeView, CreateFlow, BetDetailView and SettleFlow.

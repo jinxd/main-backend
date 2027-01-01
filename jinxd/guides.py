@@ -52,3 +52,21 @@ def guides(page):
 <figure><img src="/assets/shopping.webp" alt="Cream under Dairy and Eggs, and strawberries under Fruit, with a circle at the right of each row.">
 <figcaption>Tap the name to edit an item or the circle to check it off.</figcaption></figure>
 <p><a href="/recipes/">Back to Recipes</a></p>""")
+
+    page('i-told-you-so/guide', 'I Told You So guide', """
+<a href="/i-told-you-so/">I Told You So</a>
+<h1>Record a prediction</h1>
+<p class="lead">If you already have the app, here’s how to save a prediction and settle it later.</p>
+<ol>
+<li>Tap the plus button on the home screen. Write something you can check later, like “The launch ships by Friday.” Tap <strong>Continue</strong>.</li>
+<li>Enter the other person’s name and pick a category. They don’t need the app.</li>
+<li>Choose a date to check the result. Add a stake if you want one.</li>
+<li>Set your confidence, check the receipt and tap <strong>Call it</strong>.</li>
+</ol>
+<figure><img src="/assets/create.webp" alt="The first step with the prediction The launch ships by Friday.">
+<figcaption>You can write your own prediction or tap a suggestion.</figcaption></figure>
+<h2>Settle it later</h2>
+<p>Open the prediction and tap <strong>Settle now</strong>. Choose <strong>I called it</strong> or <strong>I was wrong</strong>. Check the verdict on the <strong>Seal it</strong> button before you tap it.</p>
+<figure><img src="/assets/verdict.webp" alt="A sample prediction with I called it selected and the option to postpone underneath.">
+<figcaption>The selected verdict is highlighted.</figcaption></figure>
+<p>Still too early to tell? Choose <strong>Inconclusive</strong> below the two verdicts, then <strong>Push the deadline</strong> to move the date by one month.</p>""")

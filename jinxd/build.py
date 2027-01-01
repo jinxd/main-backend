@@ -95,7 +95,7 @@ detail(1,'''<h2>Tomato pasta for two</h2><p>Here’s an example. Check things of
 detail(2,'''<p>The original App Store link may be unavailable.</p><h2>A bet, for example</h2>
 <p>“We’ll make the last train.”</p><p>One pizza says we won’t.</p>
 <details><summary>Settle the bet</summary><p>We made it with a minute to spare. I owe you a pizza.</p></details>''',
-[('App Store listing','https://apps.apple.com/app/id6763559466'),('Privacy','/i-told-you-so/privacy'),('Support','/contact')])
+[('Prediction guide','/i-told-you-so/guide'),('App Store listing','https://apps.apple.com/app/id6763559466'),('Privacy','/i-told-you-so/privacy'),('Support','/contact')])
 detail(3,'''<h2>Listening across devices</h2>
 <p>I’m building this for iPhone, iPad, Mac and Apple Watch. Your queue and listening position sync through iCloud. You can also skip particular chapters, like the intro to a show you listen to every week.</p>
 <h2>Playback speed</h2><p>How long does a 60-minute episode take?</p>
