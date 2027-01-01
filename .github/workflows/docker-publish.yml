@@ -10,7 +10,8 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  PREVIEW_HOST: hannesnagel.com
+  DEPLOY_HOST: hannesnagel.com
+  DEPLOY_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHd6KT0eLnJKZYEEpV+TMLOr8P6NpDu7T4yeIbshi/3p
   PREVIEW_PATH: /root/main-backend-preview
 
 jobs:
@@ -103,12 +104,52 @@ jobs:
 
     steps:
       - name: Configure SSH key
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
         run: |
+          umask 077
           mkdir -p ~/.ssh
-          echo "${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ env.PREVIEW_HOST }}" >> ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
 
       - name: Deploy preview-main image
         run: |
-          ssh root@"${{ env.PREVIEW_HOST }}" "cd '${{ env.PREVIEW_PATH }}' && IMAGE_TAG=preview-main docker compose pull && IMAGE_TAG=preview-main docker compose up -d"
+          ssh root@"${{ env.DEPLOY_HOST }}" "cd '${{ env.PREVIEW_PATH }}' && IMAGE_TAG=preview-main docker compose pull && IMAGE_TAG=preview-main docker compose up -d"
+
+  deploy-production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: main-backend-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure SSH key
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+
+      - name: Deploy the current main revision and verify jinxd.net
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded revision $GITHUB_SHA"
+            exit 0
+          fi
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@$DEPLOY_HOST" "bash -s -- $GITHUB_SHA" < scripts/deploy-production.sh
+          curl -fsS --max-time 15 --retry 4 --retry-all-errors https://jinxd.net/ -o homepage.html
+          grep -F '/assets/site.css?v=' homepage.html
