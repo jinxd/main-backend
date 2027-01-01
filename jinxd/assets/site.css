@@ -1,0 +1,79 @@
+:root{--accent:#6742bb;--ink:#221f27;--muted:#595460;--line:#dedbe1;background:#fcfbf8;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+body{max-width:1216px;margin:auto;padding:0 5%;overflow-wrap:anywhere}
+@media(min-width:1216px){body{padding:0 60px}}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.skip{position:absolute;top:-5rem;background:white;padding:8px}
+.skip:focus{top:0}
+header,footer,nav,.brand,.actions,.subnav,.cta-buttons{display:flex;align-items:center;gap:1.55rem}
+header{justify-content:space-between;padding:32px 0 23px;border-bottom:1px solid var(--line)}
+header a,footer a,.project,.post{text-decoration:none;color:inherit}
+header a:hover,footer a:hover,[aria-current],.project:hover h2,.post:hover h2{color:var(--accent)}
+nav,footer{font-size:.94rem;font-weight:500}
+.brand{font-size:1.65rem;letter-spacing:-.06em;font-weight:750;gap:8px}
+.brand img{filter:brightness(.76);transition:transform .22s}
+.brand:hover img{transform:rotate(-10deg)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(2.6rem,5vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+.intro{margin:clamp(54px,6vw,88px) 0 56px}
+.intro h1{font-size:clamp(3.55rem,7.1vw,6rem);margin:0 0 18px}
+.intro p,.lead{font-size:clamp(1.13rem,1.8vw,1.38rem);letter-spacing:-.022em;line-height:1.45}
+.gallery,.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.project,.post{display:block}
+.stage{aspect-ratio:1.04;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;border-radius:20px;padding-top:10%}
+.tests{background:#e5defa}
+.toast{background:#ffdfbd}
+.bets{background:#d6e8ed}
+.stage img{width:67%;border:5px solid #222126;border-radius:17% 17% 0 0 / 12% 12% 0 0;box-shadow:0 0 0 2px #969399,0 13px 30px #271d3926;transition:transform .3s}
+.project:hover .stage img{transform:translateY(-5px)}
+h2{font-size:1.45rem;letter-spacing:-.035em;line-height:1.22}
+.gallery h2{margin-top:20px}
+.project h2:after{content:"";display:inline-block;margin-left:10px;width:.63em;height:.63em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236742bb' stroke-width='1.8'%3E%3Cpath d='M1 8h13M8 2l6 6-6 6'/%3E%3C/svg%3E")}
+.project p,.post p{margin-top:8px;color:var(--muted);line-height:1.48}
+.more{margin-top:56px;padding-top:42px;border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:54px}
+.more .project{display:flex;gap:20px}
+.more img{border-radius:23%}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;margin-top:84px;flex-wrap:wrap}
+footer a:nth-child(3){margin-left:auto}
+.text{max-width:740px;margin:64px auto 0;min-height:50vh}
+.text p,.text ul,.text ol,.text details,.actions,.cta-buttons,.subnav,.tiles{margin:1em 0}
+.actions,.cta-buttons,.subnav{flex-wrap:wrap;gap:14px 22px}
+.subnav,.post{padding:22px 0;border-top:1px solid var(--line)}
+.text h2,.text h3{margin:1.6em 0 .45em}
+.text .post h2{margin:0}
+.text .post p{margin:10px 0 0}
+.text img{display:block;max-width:min(100%,320px);margin:24px auto}
+pre{white-space:pre-wrap}
+summary,label,button,input{cursor:pointer}
+label{display:block;padding:9px 0}
+input{accent-color:var(--accent);width:19px;height:19px;vertical-align:middle}
+label:has(:checked){text-decoration:line-through}
+button{color:var(--accent);background:white;border:1px solid;border-radius:10px;font:inherit;min-width:44px;min-height:44px}
+button[aria-pressed=true]{color:white;background:var(--accent)}
+.tiles{display:flex;gap:8px}
+@media(max-width:850px){
+.gallery{gap:18px}
+.more{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:700px){
+body{padding:0 6%}
+header{padding:19px 0}
+.brand{font-size:1.28rem;gap:3px}
+.brand img{width:32px;height:36px}
+nav,footer{gap:clamp(10px,3.8vw,22px);font-size:.85rem}
+.intro{margin:44px 0 36px}
+.intro h1{margin-bottom:14px}
+.intro p{font-size:1.06rem}
+.gallery{grid-template-columns:1fr;gap:38px}
+
+.gallery h2{margin-top:16px}
+.more{margin-top:40px;padding-top:32px}
+.more img{width:50px;height:50px}
+.more .project{gap:14px}
+footer{margin-top:52px}
+.text{margin-top:42px}
+}
+@media(max-width:370px){nav,footer{font-size:.78rem;gap:9px}.brand img{width:26px}.intro h1{font-size:3.05rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
