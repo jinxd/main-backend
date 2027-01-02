@@ -28,10 +28,11 @@ def contain(page, redirect, mail):
 
     topic('servers-management','Servers', """
 <h2 id="connect">Connect for the first time</h2>
-<ol><li>On first launch, follow the setup screens. For another server, open <strong>Servers</strong> and tap the plus button.</li>
+<ol><li>On first launch, tap <strong>Get Started</strong>. For another server, open <strong>Servers</strong> and tap the plus button.</li>
 <li>Give the server a name you’ll recognise. Enter the hostname or IP address, SSH port and username. The display name is just for you.</li>
 <li>Choose <strong>Password</strong>, <strong>SSH Key</strong> or <strong>SSH Key + Passphrase</strong>. Enter the details for that account.</li>
 <li>Tap <strong>Connect Server</strong>. ContainEye checks the connection before saving it. If that fails, <a href="/containeye/help">check the connection details</a>.</li></ol>
+<figure><img src="/assets/host.webp" alt="Step two of six asks for the server’s hostname or IP address."><figcaption>Use the address you connect to over SSH. The name from step one is only a label.</figcaption></figure>
 <h2 id="processes">Find a busy process</h2>
 <p>Open a server and look at CPU, RAM and disk space. Linux servers also show network traffic. The readings update while the screen is open.</p>
 <figure><img src="/assets/processes.webp" alt="Server readings and the View All button beside Processes."><figcaption>Tap a column heading to sort. Tap it again to reverse the order.</figcaption></figure>
@@ -67,10 +68,10 @@ def contain(page, redirect, mail):
 <p class="lead">A test runs a command or checks a URL and compares the result with what you expect.</p>
 <h2 id="suggestions">Start with a suggested test</h2>
 <ol><li>Open <strong>Code</strong> and find <strong>Suggested Tests</strong>. Pick a check, for example <strong>Check Disk Space Usage</strong>.</li>
-<li>Tap <strong>Add Test</strong>, choose the server in <strong>Add Test to Server</strong> and confirm.</li>
+<li>Tap <strong>Add Test</strong>, pick the server and confirm with <strong>Add Test to Server</strong>.</li>
 <li>Under <strong>Active Tests</strong>, tap the card and choose <strong>Edit Test</strong>. Check the command and expected output against the server you picked.</li></ol>
 <h2 id="create">Make your own check</h2>
-<p>Use the plus button on <strong>Code</strong> and choose <strong>Create Test</strong>. In <strong>Agentic</strong>, describe the host, what to check and what counts as success. For example, ask to check that a particular service is running.</p>
+<p>If you haven’t made a test yet, tap <strong>Create Your First Test</strong>. Otherwise use the plus button on <strong>Code</strong> and choose <strong>Create Test</strong>. In <strong>Agentic</strong>, describe the host, what to check and what counts as success. For example, ask to check that a particular service is running.</p>
 <p>Answer any questions and review proposed commands. The assistant can run a command to inspect the output and runs the test when it creates it. You’ll find the result under <strong>Active Tests</strong>.</p>
 <h2 id="run">Read the result</h2>
 <figure><img src="/assets/tests.webp" alt="Code showing two passing checks and Run All above the test cards."><figcaption>Run All checks every active test. For one test, open its card menu and tap Run Test.</figcaption></figure>

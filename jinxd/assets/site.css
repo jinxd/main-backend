@@ -87,3 +87,14 @@ footer{margin-top:52px}
 [id]{scroll-margin-top:1.5rem}
 kbd{font:inherit;font-weight:550}
 .archive{margin-top:3rem;color:var(--muted)}
+.stage img,.text figure img{height:auto}
+.controls{background:#d6e8ed;padding:0 0 10%;align-items:flex-end}
+.controls img{border-radius:0 0 17% 17% / 0 0 12% 12%}
+@media(max-width:600px){
+  .topics{column-gap:12px;row-gap:0;font-size:.81rem;padding-bottom:.7rem;margin-bottom:1rem}
+  .text{margin-top:30px}
+  .topics a{padding:.55rem 0}
+}
+figure img{outline:1px solid #221f2714;outline-offset:-1px}
+.more{grid-template-columns:1fr}
+.more p{max-width:54ch}

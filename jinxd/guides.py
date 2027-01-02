@@ -14,7 +14,7 @@ def guides(page):
 <li>Compare quantities and units with the original. A small fraction is easy to misread.</li>
 </ol>
 <figure><img src="/assets/add.webp" alt="Choose Photo in the upper right of New Recipe, and New Shopping List below.">
-<figcaption>Choose Photo is in the top row. Other options vary by version.</figcaption></figure>
+<figcaption>Choose Photo is in the top row. New Shopping List is just below the recipe options.</figcaption></figure>
 <h2>Cook from a saved recipe</h2>
 <p>Open your recipe and tap <strong>Make this!</strong> under the title. The instructions open full screen. If you see <strong>Save Recipe</strong> instead, save a copy to your own collection first.</p>
 <figure><img src="/assets/toast.webp" alt="Toast Hawaii with Make this! on the left below the title.">
@@ -26,12 +26,14 @@ def guides(page):
 <ol><li>Open your saved recipe. Tap <strong>Tap to share</strong> or the collection name under <strong>Shared with</strong>.</li>
 <li>Under <strong>Share link to view this recipe</strong>, change <strong>Visibility</strong> to <strong>Public</strong>. Wait for the link to appear, then use the share sheet to send it. Anyone with the link can view it.</li>
 <li>The recipient can read it in a browser. In the app, open the public recipe and tap <strong>Save Recipe</strong>. Pick a collection. That makes a separate copy, so edits won’t change the sender’s recipe.</li></ol>
+<figure><img src="/assets/share.webp" alt="Share Recipe with the Visibility picker and Someone new under Cook Together."><figcaption>Visibility controls the public link. Cook Together moves the recipe into a shared collection.</figcaption></figure>
 <p>To stop sharing the original, set visibility back to <strong>Private</strong>. Copies someone already saved stay in their collection.</p>
 <h2 id="lists">Edit the same collection together</h2>
 <ol><li>Open the recipe’s sharing sheet. Under <strong>Cook Together</strong>, pick an existing list or tap <strong>Someone new</strong> and enter a name.</li>
 <li>This moves the recipe into the shared list. If the recipe was public, the old link stops working. A new list opens an invitation you can send to the people you want to cook with.</li>
 <li>The recipient opens the invitation and taps <strong>Open in App</strong>, then <strong>Join this shared recipe list</strong>. In a browser, choose <strong>Login to Join List</strong> if prompted, then <strong>Join List</strong>.</li>
 <li>Open the shared collection after it syncs. Work on the entry there to see each other’s changes. If an invitation has expired, ask the sender for a new one.</li></ol>
+<figure><img src="/assets/join.webp" alt="Recipe invitation with Join this shared recipe list and Decline Invitation."><figcaption>The recipient chooses whether to join.</figcaption></figure>
 <h2 id="shopping">Make a shopping list</h2>
 <ol>
 <li>Go back to <strong>Add New</strong> and tap <strong>New Shopping List</strong>. Give it a name and tap <strong>Create</strong>.</li>

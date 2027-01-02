@@ -1,0 +1,146 @@
+{
+  "add-sm.webp": [
+    440,
+    506
+  ],
+  "add.webp": [
+    800,
+    919
+  ],
+  "clip-sm.webp": [
+    440,
+    292
+  ],
+  "clip.webp": [
+    800,
+    531
+  ],
+  "controls-sm.webp": [
+    440,
+    628
+  ],
+  "controls.webp": [
+    800,
+    1142
+  ],
+  "create-sm.webp": [
+    440,
+    473
+  ],
+  "create.webp": [
+    800,
+    860
+  ],
+  "host-sm.webp": [
+    440,
+    529
+  ],
+  "host.webp": [
+    800,
+    961
+  ],
+  "join-sm.webp": [
+    440,
+    354
+  ],
+  "join.webp": [
+    800,
+    643
+  ],
+  "library-sm.webp": [
+    440,
+    241
+  ],
+  "library.webp": [
+    800,
+    438
+  ],
+  "playback-sm.webp": [
+    440,
+    475
+  ],
+  "playback.webp": [
+    800,
+    864
+  ],
+  "player-sm.webp": [
+    440,
+    336
+  ],
+  "player.webp": [
+    800,
+    611
+  ],
+  "processes-sm.webp": [
+    440,
+    296
+  ],
+  "processes.webp": [
+    800,
+    537
+  ],
+  "settings-sm.webp": [
+    440,
+    479
+  ],
+  "settings.webp": [
+    800,
+    872
+  ],
+  "setup-sm.webp": [
+    440,
+    496
+  ],
+  "setup.webp": [
+    800,
+    901
+  ],
+  "share-sm.webp": [
+    440,
+    587
+  ],
+  "share.webp": [
+    800,
+    1067
+  ],
+  "shopping-sm.webp": [
+    440,
+    320
+  ],
+  "shopping.webp": [
+    800,
+    581
+  ],
+  "tests-sm.webp": [
+    440,
+    622
+  ],
+  "tests.webp": [
+    800,
+    1130
+  ],
+  "toast-sm.webp": [
+    440,
+    590
+  ],
+  "toast.webp": [
+    800,
+    1073
+  ],
+  "verdict-sm.webp": [
+    440,
+    448
+  ],
+  "verdict.webp": [
+    800,
+    815
+  ],
+  "words-sm.webp": [
+    440,
+    315
+  ],
+  "words.webp": [
+    800,
+    573
+  ]
+}

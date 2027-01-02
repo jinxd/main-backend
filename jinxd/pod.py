@@ -30,10 +30,12 @@ def pod(page):
 <p><strong>Voice Boost</strong> makes speech easier to hear. <strong>Smart Speed</strong> speeds up quiet stretches. If you want the original pauses, turn it off.</p>
 <h2 id="offline">Before you go offline</h2>
 <p>Open <strong>Episode actions</strong> and choose <strong>Download Episode</strong>. Wait for the download to finish. If you see <strong>Remove Download</strong>, the audio is already saved on this device.</p>
+<figure><img src="/assets/playback.webp" alt="Audio sheet with speed presets, Voice Boost and Smart Speed."><figcaption>The custom speed switch applies to the current podcast.</figcaption></figure>
 <p>For a regular show, use its <strong>Download Settings</strong> menu. In Settings, check <strong>Download Over Cellular</strong> and <strong>Low Data Mode Downloads</strong> if a transfer is waiting. <strong>Finished Downloads</strong> controls cleanup.</p>
 <p>Start playback before locking your phone. The Lock Screen and Control Center let you pause, resume, scrub and skip. Set the intervals under <strong>Back Skip</strong> and <strong>Forward Skip</strong> in Settings.</p>
 <h2 id="files">Listen to your own recordings</h2>
-<p>On the Podcasts tab, find <strong>Local Files</strong>. Tap <strong>Add Audio Files</strong>, select your recordings in Files and open the imported list. Tap a title to play it. Use <strong>Sort</strong> to change the order.</p>
+<p>Tap <strong>Podcasts</strong> to open Library. Find <strong>Local Files</strong>. Tap <strong>Add Audio Files</strong>, select your recordings in Files and open the imported list. Tap a title to play it. Use <strong>Sort</strong> to change the order.</p>
+<figure><img src="/assets/library.webp" alt="Local Files above the Add Audio Files button in Library."><figcaption>Local recordings stay on this device.</figcaption></figure>
 <p>Keep the original file. Local audio stays on this device. Sharing a local item sends the file itself.</p>
 <h2 id="sync">Pick up on another device</h2>
 <p>Use the same iCloud account on both devices. In <strong>Settings</strong>, open <strong>iCloud Sync</strong> to check its status, start a sync or review merges. Listening position can follow you across devices even when an ad changes the time on the clock. Download the episode on each device you’ll use offline.</p>
@@ -41,8 +43,10 @@ def pod(page):
 <ol><li>Download an eligible public episode. Open Now Playing and choose <strong>Episode actions</strong>, <strong>Share</strong>, then <strong>Share Video Clip</strong>.</li>
 <li>Select 1 to 90 seconds. Listen through the selection. Only use audio and artwork you can share. Leave out protected music. The editor blocks ranges marked as music, but labels can miss things.</li>
 <li>Confirm the selection and tap <strong>Share Video</strong>. The app creates a portrait MP4 on your device. Choose where to send it in the share sheet.</li></ol>
+<figure><img src="/assets/clip.webp" alt="Video selection with two handles and the sharing confirmation."><figcaption>Drag the two handles to trim the selection.</figcaption></figure>
 <p>This works offline without a transcript. Nothing is posted automatically. Private feeds don’t offer public clip links.</p>
 <h2 id="feedback">Report a problem</h2>
+<figure><img src="/assets/settings.webp" alt="Podcast settings with Send Feedback, Storage and iCloud Sync."><figcaption>Open Settings with the gear in Library.</figcaption></figure>
 <p>Tap <strong>Send Feedback</strong> in Settings or shake the phone. Describe what happened. Tap <strong>Review Report</strong> and check the exact report before you tap <strong>Send Report</strong>. Keep the report ID for follow-up. If sending fails, use <strong>Retry Send</strong>.</p>
 <h2 id="install">Install and version history</h2>
 <p>Already registered for a test build? Open the <a href="https://podcasts.jinxd.net/ad-hoc/index.html">install page</a> in Safari on the registered device and tap <strong>Install on this device</strong>. Check <strong>Version</strong> in Settings to see which build you’re running.</p>

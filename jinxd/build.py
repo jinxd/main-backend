@@ -3,7 +3,7 @@ from pathlib import Path
 from guides import guides
 from pod import pod
 from contain import contain, navigation
-import hashlib, os, re, shutil, sys
+import json, hashlib, os, re, shutil, sys
 
 base = Path(__file__).resolve().parent
 src = base.parent / 'Public'
@@ -11,11 +11,12 @@ out = Path(sys.argv[1]).resolve()
 web = '--web' in sys.argv[2:]
 out.mkdir(parents=True, exist_ok=True)
 shutil.copytree(base / 'assets', out / 'assets', dirs_exist_ok=True)
-for name in ['jinxd/logo-nav.svg','podcatcher_icon.png','superghost']:
-    shutil.copy(src/'images'/name, out/'assets'/(Path(name).name.replace('superghost','ghost.png')))
+shutil.copy(src/'images/jinxd/logo-nav.svg',out/'assets/logo-nav.svg')
 
 versions = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
             for p in (out/'assets').iterdir() if p.is_file()}
+
+dimensions = json.loads((base/'screens.json').read_text())
 
 def page(route, title, body, wide=False):
     file = out/(route+'.html')
@@ -42,7 +43,7 @@ def page(route, title, body, wide=False):
 <a rel="me" href="https://woof.tech/@jinxd">Mastodon</a><a href="https://github.com/jinxd">GitHub</a></footer>
 </body></html>'''
     def local(match):
-        attr, path = match.groups()
+        attr, path = match.groups()[2:]
         if web:
             if path.startswith('assets/'):
                 path += '?v=' + versions[Path(path).name]
@@ -54,7 +55,25 @@ def page(route, title, body, wide=False):
         elif not path.startswith('assets/'):
             path += ('index' if not path or path.endswith('/') else '')+'.html'
         return attr+'="'+os.path.relpath(out/path,file.parent)+sep+fragment+'"'
-    file.write_text(re.sub(r'(src|href)="/([^"]*)"',local,html))
+    def image(match):
+        name, alt = match.groups()[:2]
+        width,height = dimensions[name+'.webp']
+        def url(key):
+            filename = key+'.webp'
+            return ('/assets/'+filename+'?v='+versions[filename] if web else
+                    os.path.relpath(out/'assets'/filename,file.parent))
+        sizes = '(max-width: 700px) 60vw, 240px' if wide else '(max-width: 460px) 88vw, 390px'
+        lazy = '' if wide else ' loading="lazy"'
+        return (f'<img src="{url(name)}" alt="{alt}" width="{width}" height="{height}"'
+                f' srcset="{url(name+"-sm")} 440w, {url(name)} 800w" sizes="{sizes}"'
+                f'{lazy} decoding="async">')
+    # Match the entire screenshot tag before the generic src/href matcher.
+    tags = r'<img src="/assets/([a-z0-9-]+)\.webp" alt="([^"]*)">|(src|href)="/([^"]*)"'
+    html = re.sub(tags, lambda m: image(m) if m[1] else local(m), html)
+    if title == 'Moved':
+        target = re.search(r'<main.*?<a href="([^"]+)"',html,re.S)[1]
+        html = html.replace('</head>', f'<noscript><meta http-equiv="refresh" content="0;url={target}"></noscript></head>')
+    file.write_text(html)
 
 def redirect(old, dest):
     page(old, 'Moved', f"""<h1>Page moved</h1><a href="{dest}">Continue</a>
@@ -69,17 +88,17 @@ apps = [
  ('containeye','ContainEye','Run SSH commands, check on Docker containers and test your servers from your phone.','tests','The Code tab showing two passing server checks'),
  ('recipes','Recipes','Save a recipe from a photo and turn the ingredients into a shared shopping list.','toast','Toast Hawaii in the Recipes app'),
  ('i-told-you-so','I Told You So','Retired. A record of predictions and friendly bets.','bets','Example predictions and their due dates'),
- ('podcatcher','The Podcatcher','Search a podcast transcript and tap a sentence to hear that part again.','podcatcher_icon.png',''),
- ('ghost','Superghost','Take turns adding a letter. If you finish the word, you lose the round.','ghost.png','')]
+ ('podcatcher','The Podcatcher','Search a podcast transcript and tap a sentence to hear that part again.','controls','The Podcatcher player with skip and playback controls'),
+ ('ghost','Superghost','Take turns adding a letter. If you finish the word, you lose the round.','ghost.webp','')]
 gallery = '<div id="apps" class="gallery">'
-for i,(slug,name,description,image,alt) in enumerate(apps):
+for i,(slug,name,description,image,alt) in enumerate([apps[0],apps[1],apps[3],apps[4]]):
     if i == 3:
         gallery += '</div><div class="more">'
     media = f'<div class="stage {image}"><img src="/assets/{image}.webp" alt="{alt}"></div>' if i<3 else f'<img width="66" height="66" src="/assets/{image}" alt="">'
     gallery += f'''<article><a class="project" href="/{slug}/">{media}<div><h2>{name}</h2><p>{description}</p></div></a></article>'''
 gallery += '</div><p class="archive">Retired apps · <a href="/i-told-you-so/">I Told You So</a> · <a href="/ear2brain/">ear2brain</a></p>'
 intro = '''<div class="intro"><h1>Hi, I’m jinxd.</h1>
-<p>I make apps for iPhone, iPad and Mac.<br>Right now I’m working on <a href="/podcatcher/">The Podcatcher</a>.</p></div>'''
+<p>I make apps for iPhone, iPad and Mac.<br>Lately I’ve been working on <a href="/podcatcher/">The Podcatcher</a>.</p></div>'''
 for route in ['index','home','home-mockup','apps']:
     page(route,'Apps', ('<div class="intro"><h1>Apps</h1></div>' if route=='apps' else intro)+gallery,True)
 
@@ -87,7 +106,17 @@ def detail(i,copy,links,extra=''):
     slug,name,desc,image,alt = apps[i]
     actions = ''.join(f'<a href="{url}">{label}</a>' for label,url in links)
     above = navigation('index') if slug=='containeye' else ''
-    page(slug+'/index',name,above+f'<a href="/apps">All apps</a><h1>{name}</h1><p class="lead">{desc}</p><div class="actions">{actions}</div>{copy}{extra}')
+    screenshots = {
+        'containeye':('setup','The first server setup screen in ContainEye','Add a server'),
+        'recipes':('add','Choose Photo and New Shopping List on the Add New screen','Import a recipe'),
+        'podcatcher':('player','Transcript, Player and Chapters above the playback controls','Explore playback'),
+    }
+    if slug in screenshots:
+        key, description, label = screenshots[slug]
+        target = '/containeye/servers-management' if slug=='containeye' else '/'+slug+'/guide'
+        copy = f'<figure><img src="/assets/{key}.webp" alt="{description}"><figcaption><a href="{target}">{label}</a></figcaption></figure>'+copy
+    above = above or '<a href="/apps">All apps</a>'
+    page(slug+'/index',name,above+f'<h1>{name}</h1><p class="lead">{desc}</p><div class="actions">{actions}</div>{copy}{extra}')
 
 def extract(route,start,end):
     html=(src/route).read_text()
@@ -122,7 +151,6 @@ detail(4,'''<h2>One round</h2><p>I play S. You add T. I add A. You add R and fin
 
 page('about','About','''<h1>About</h1><p class="lead">I’m jinxd. I write Swift for Apple devices and servers.</p>
 <p>If you’re curious how that fits together, you can <a href="/thoughts/containeye-codex-update">read about the terminal in ContainEye</a> or <a href="https://github.com/jinxd/superghost">look through the Superghost code</a>.</p><a href="/apps">All apps</a>''')
-mail=re.search(r'mailto:[^"]+', (src/'contact').read_text())[0]
 page('contact','Contact',f'''<h1>Contact</h1><p class="lead">You can <a href="{mail}">email me</a> or find me on <a href="https://woof.tech/@jinxd">Mastodon</a>.</p><p>If something broke, tell me which app you were using and what happened just before it stopped working.</p>''')
 
 # Pull articles, docs and legal text from the same revision as the host site.
