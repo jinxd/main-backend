@@ -81,3 +81,9 @@ footer{margin-top:52px}
 .text figure{margin:2rem auto;max-width:390px}
 .text figure img{width:100%;max-width:none;margin:0;border-radius:16px}
 .text figcaption{font-size:.92rem;color:var(--muted);margin:10px 0}
+.topics{flex-wrap:wrap;gap:.45rem 1.15rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem;padding-bottom:1rem}
+.topics a{padding:.35rem 0}
+.topics [aria-current]{color:var(--ink);font-weight:650;text-decoration:none}
+[id]{scroll-margin-top:1.5rem}
+kbd{font:inherit;font-weight:550}
+.archive{margin-top:3rem;color:var(--muted)}

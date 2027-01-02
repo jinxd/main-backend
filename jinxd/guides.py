@@ -1,30 +1,6 @@
 """Illustrated iPhone guides. Keep screenshots and instructions together."""
 
 def guides(page):
-    page('containeye/guide', 'ContainEye guide', """
-<a href="/containeye/">ContainEye</a>
-<h1>Check a server from your phone</h1>
-<p class="lead">Start with a server you’ve already added. You can see what’s using its resources before you open a terminal.</p>
-<h2>Find a busy process</h2>
-<ol>
-<li>Open <strong>Servers</strong> and tap the server you want to check.</li>
-<li>Look at the CPU and RAM readings at the top. Below <strong>Open Terminal</strong>, find <strong>Processes</strong>.</li>
-<li>Tap the <strong>CPU</strong> column to sort by processor use, or <strong>Memory</strong> to sort by memory use. Tap the same heading again to reverse the order.</li>
-<li>Tap <strong>View All</strong> for the full list. The overview shows up to ten processes.</li>
-</ol>
-<figure><img src="/assets/processes.webp" alt="Server readings above Open Terminal, with View All on the right of Processes.">
-<figcaption>The column headings below Processes are buttons.</figcaption></figure>
-<h2>Run a saved check</h2>
-<ol>
-<li>Open <strong>Code</strong>. If there’s nothing under <strong>Active Tests</strong>, <a href="/containeye/adding-test-suggestion">start with a suggested test</a>.</li>
-<li>Tap a test and choose <strong>Edit Test</strong>. Check the server, command and <strong>Expected Output</strong> under <strong>Configuration</strong> before you run it.</li>
-<li>Tap <strong>Run Test</strong>. If the check fails, compare <strong>Last Output</strong> with the value you expected.</li>
-</ol>
-<figure><img src="/assets/tests.webp" alt="Code showing two passing checks, with Run All above the individual test cards.">
-<figcaption>Use Run All only when you want to run every active check.</figcaption></figure>
-<p><a href="/containeye/running-tests">Run checks from Shortcuts or a widget</a></p>
-<p><a href="/containeye/support">ContainEye support</a></p>""")
-
     page('recipes/guide', 'Recipes guide', """
 <a href="/recipes/">Recipes</a>
 <h1>From a photo to a recipe</h1>
@@ -55,7 +31,7 @@ def guides(page):
 
     page('i-told-you-so/guide', 'I Told You So guide', """
 <a href="/i-told-you-so/">I Told You So</a>
-<h1>Record a prediction</h1>
+<h1>Archived guide for I Told You So</h1>
 <p class="lead">If you already have the app, here’s how to save a prediction and settle it later.</p>
 <ol>
 <li>Tap the plus button on the home screen. Write something you can check later, like “The launch ships by Friday.” Tap <strong>Continue</strong>.</li>

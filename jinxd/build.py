@@ -1,6 +1,7 @@
 """Build the dedicated jinxd.net site or an offline review copy."""
 from pathlib import Path
 from guides import guides
+from contain import contain, navigation
 import hashlib, os, re, shutil, sys
 
 base = Path(__file__).resolve().parent
@@ -45,19 +46,29 @@ def page(route, title, body, wide=False):
             if path.startswith('assets/'):
                 path += '?v=' + versions[Path(path).name]
             return f'{attr}="/{path}"'
+        path, sep, fragment = path.partition('#')
         if path.startswith('images/'):
             (out/path).parent.mkdir(parents=True,exist_ok=True)
             shutil.copy(src/path,out/path)
         elif not path.startswith('assets/'):
             path += ('index' if not path or path.endswith('/') else '')+'.html'
-        return attr+'="'+os.path.relpath(out/path,file.parent)+'"'
+        return attr+'="'+os.path.relpath(out/path,file.parent)+sep+fragment+'"'
     file.write_text(re.sub(r'(src|href)="/([^"]*)"',local,html))
+
+def redirect(old, dest):
+    page(old, 'Moved', f"""<h1>Page moved</h1><a href="{dest}">Continue</a>
+<script>
+const next = new URL(document.querySelector('main a').href);
+next.search = location.search;
+if (!next.hash) next.hash = location.hash;
+location.replace(next.href);
+</script>""")
 
 apps = [
  ('containeye','ContainEye','Run SSH commands, check on Docker containers and test your servers from your phone.','tests','The Code tab showing two passing server checks'),
  ('recipes','Recipes','Save a recipe from a photo and turn the ingredients into a shared shopping list.','toast','Toast Hawaii in the Recipes app'),
- ('i-told-you-so','I Told You So','Write down a prediction and what’s at stake. When you find out who was right, share the receipt.','bets','Example predictions and their due dates'),
- ('podcatcher','The Podcatcher','Search a podcast transcript and tap a sentence to hear that part again. In development.','podcatcher_icon.png',''),
+ ('i-told-you-so','I Told You So','Retired. A record of predictions and friendly bets.','bets','Example predictions and their due dates'),
+ ('podcatcher','The Podcatcher','Search a podcast transcript and tap a sentence to hear that part again.','podcatcher_icon.png',''),
  ('ghost','Superghost','Take turns adding a letter. If you finish the word, you lose the round.','ghost.png','')]
 gallery = '<div id="apps" class="gallery">'
 for i,(slug,name,description,image,alt) in enumerate(apps):
@@ -65,7 +76,7 @@ for i,(slug,name,description,image,alt) in enumerate(apps):
         gallery += '</div><div class="more">'
     media = f'<div class="stage {image}"><img src="/assets/{image}.webp" alt="{alt}"></div>' if i<3 else f'<img width="66" height="66" src="/assets/{image}" alt="">'
     gallery += f'''<article><a class="project" href="/{slug}/">{media}<div><h2>{name}</h2><p>{description}</p></div></a></article>'''
-gallery += '</div>'
+gallery += '</div><p class="archive">Retired apps · <a href="/i-told-you-so/">I Told You So</a> · <a href="/ear2brain/">ear2brain</a></p>'
 intro = '''<div class="intro"><h1>Hi, I’m jinxd.</h1>
 <p>I make apps for iPhone, iPad and Mac.<br>Right now I’m working on <a href="/podcatcher/">The Podcatcher</a>.</p></div>'''
 for route in ['index','home','home-mockup','apps']:
@@ -74,28 +85,29 @@ for route in ['index','home','home-mockup','apps']:
 def detail(i,copy,links,extra=''):
     slug,name,desc,image,alt = apps[i]
     actions = ''.join(f'<a href="{url}">{label}</a>' for label,url in links)
-    page(slug+'/index',name,f'<a href="/apps">All apps</a><h1>{name}</h1><p class="lead">{desc}</p><div class="actions">{actions}</div>{copy}{extra}')
+    above = navigation('index') if slug=='containeye' else ''
+    page(slug+'/index',name,above+f'<a href="/apps">All apps</a><h1>{name}</h1><p class="lead">{desc}</p><div class="actions">{actions}</div>{copy}{extra}')
 
 def extract(route,start,end):
     html=(src/route).read_text()
     return html[html.index(start):html.index(end,html.index(start))]
 
+mail=re.search(r'mailto:[^"]+', (src/'contact').read_text())[0]
+contain(page,redirect,mail)
 guides(page)
 
-detail(0,'''<h2>Checking a server</h2><p>Pick a command or URL and tell ContainEye what the result should look like. You can run that check from a widget or a Shortcut. If something fails, open a terminal and check the logs.</p>
-<p><a href="/thoughts/containeye-codex-update">How I rebuilt the terminal</a></p>''',
-[('Server guide','/containeye/guide'),('App Store','https://apps.apple.com/us/app/containeye-terminal-docker/id6741063706'),('GitHub','https://github.com/jinxd/ContainEye'),('Privacy','/containeye/privacy')],
-extract('containeye/index','<div class="subnav">','</div>')+'</div>')
+detail(0,'''<h2>Where to start</h2>
+<p><a href="/containeye/servers-management">Connect your first server</a> and check CPU, memory and containers. Open a <a href="/containeye/ssh-terminal">terminal</a> to investigate or <a href="/containeye/files">edit a file over SFTP</a>.</p>
+<p>If you keep checking the same thing, <a href="/containeye/automated-tests">save it as a test</a> and run it from a Shortcut or widget.</p>''',
+[('App Store','https://apps.apple.com/us/app/containeye-terminal-docker/id6741063706'),('GitHub','https://github.com/jinxd/ContainEye'),('Privacy','/containeye/privacy')])
 
 detail(1,'''<h2>Tomato pasta for two</h2><p>Here’s an example. Check things off as you shop.</p>''' +
 ''.join(f'<label><input type="checkbox"> {line}</label>' for line in ['250 g spaghetti','2 cans of tomatoes','Garlic','Fresh basil','Parmesan'])+
 '''<p>Cook the pasta. Soften the garlic in olive oil, add the tomatoes and simmer. Toss with the pasta and finish with basil and Parmesan.</p>''',
 [('Recipes guide','/recipes/guide'),('App Store','https://apps.apple.com/de/app/the-recipes-app/id6745904570'),('Web app','https://recipes.jinxd.net'),('Privacy','/recipes/privacy'),('Terms','/recipes/terms')])
 
-detail(2,'''<p>The original App Store link may be unavailable.</p><h2>A bet, for example</h2>
-<p>“We’ll make the last train.”</p><p>One pizza says we won’t.</p>
-<details><summary>Settle the bet</summary><p>We made it with a minute to spare. I owe you a pizza.</p></details>''',
-[('Prediction guide','/i-told-you-so/guide'),('App Store listing','https://apps.apple.com/app/id6763559466'),('Privacy','/i-told-you-so/privacy'),('Support','/contact')])
+detail(2,'<p>The app is no longer available. The guide is here for anyone who still has it installed.</p>', [('Archived guide','/i-told-you-so/guide'),('Privacy','/i-told-you-so/privacy')])
+page('ear2brain/index','ear2brain','<a href="/apps">All apps</a><h1>ear2brain</h1><p class="lead">Retired. This app is no longer available.</p>')
 detail(3,'''<h2>Listening across devices</h2>
 <p>I’m building this for iPhone, iPad, Mac and Apple Watch. Your queue and listening position sync through iCloud. You can also skip particular chapters, like the intro to a show you listen to every week.</p>
 <h2>Playback speed</h2><p>How long does a 60-minute episode take?</p>
@@ -122,9 +134,12 @@ page('contact','Contact',f'''<h1>Contact</h1><p class="lead">You can <a href="{m
 for folder in ['containeye','thoughts','ghost','i-told-you-so','recipes']:
     for path in sorted((src/folder).iterdir()):
         if path.name=='index' and folder!='thoughts': continue
+        if folder=='containeye' and path.name!='privacy': continue
         route=str(path.relative_to(src))
         body=extract(route,'<main','</main>').split('>',1)[1]
         body=re.sub(r' style="[^"]*"','',body)
+        if route=='containeye/privacy':
+            body=navigation('privacy') + re.sub(r'<div class="subnav">.*?</div>', '', body, flags=re.S)
         # Match the name displayed by the live jinxd.net host branding script.
         if route=='recipes/privacy':
             body=re.sub(r'<span data-provider-name>[^<]+</span>', 'Jinxd', body)
@@ -136,6 +151,6 @@ for folder in ['containeye','thoughts','ghost','i-told-you-so','recipes']:
         title=re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',body,re.S)[1])
         page(route,title,body)
 for alias,target in [('superghost','ghost/index'),('ghost-privacy','ghost/privacy'),('ghost-tos','ghost/tos'),('containeye-privacy','containeye/privacy')]:
-    page(alias,'Redirect',f'<h1>Redirecting</h1><a href="/{target}">Continue</a><script>location.replace(document.querySelector("main a").href+location.search+location.hash)</script>')
+    redirect(alias, '/'+target)
 for route in ['openapp','joinGameInSuperghostApp']:
     page(route,'Apps',extract(route,'<main','</main>').split('>',1)[1])
