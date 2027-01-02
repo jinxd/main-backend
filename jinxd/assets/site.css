@@ -77,3 +77,24 @@ footer{margin-top:52px}
 }
 @media(max-width:370px){nav,footer{font-size:.78rem;gap:9px}.brand img{width:26px}.intro h1{font-size:3.05rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+.text li+li{margin-top:.65em}
+.text figure{margin:2rem auto;max-width:390px}
+.text figure img{width:100%;max-width:none;margin:0;border-radius:16px}
+.text figcaption{font-size:.92rem;color:var(--muted);margin:10px 0}
+.topics{flex-wrap:wrap;gap:.45rem 1.15rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem;padding-bottom:1rem}
+.topics a{padding:.35rem 0}
+.topics [aria-current]{color:var(--ink);font-weight:650;text-decoration:none}
+[id]{scroll-margin-top:1.5rem}
+kbd{font:inherit;font-weight:550}
+.archive{margin-top:3rem;color:var(--muted)}
+.stage img,.text figure img{height:auto}
+.controls{background:#d6e8ed;padding:0 0 10%;align-items:flex-end}
+.controls img{border-radius:0 0 17% 17% / 0 0 12% 12%}
+@media(max-width:600px){
+  .topics{column-gap:12px;row-gap:0;font-size:.81rem;padding-bottom:.7rem;margin-bottom:1rem}
+  .text{margin-top:30px}
+  .topics a{padding:.55rem 0}
+}
+figure img{outline:1px solid #221f2714;outline-offset:-1px}
+.more{grid-template-columns:1fr}
+.more p{max-width:54ch}
