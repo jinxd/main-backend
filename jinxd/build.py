@@ -1,6 +1,7 @@
 """Build the dedicated jinxd.net site or an offline review copy."""
 from pathlib import Path
 from guides import guides
+from pod import pod
 from contain import contain, navigation
 import hashlib, os, re, shutil, sys
 
@@ -108,18 +109,12 @@ detail(1,'''<h2>Tomato pasta for two</h2><p>Here’s an example. Check things of
 
 detail(2,'<p>The app is no longer available. The guide is here for anyone who still has it installed.</p>', [('Archived guide','/i-told-you-so/guide'),('Privacy','/i-told-you-so/privacy')])
 page('ear2brain/index','ear2brain','<a href="/apps">All apps</a><h1>ear2brain</h1><p class="lead">Retired. This app is no longer available.</p>')
-detail(3,'''<h2>Listening across devices</h2>
-<p>I’m building this for iPhone, iPad, Mac and Apple Watch. Your queue and listening position sync through iCloud. You can also skip particular chapters, like the intro to a show you listen to every week.</p>
-<h2>Playback speed</h2><p>How long does a 60-minute episode take?</p>
-<div class="actions" id="rates">''' + ''.join(f'<button aria-pressed="false" value="{n}">{n}×</button>' for n in [1,2,3,5])+'''</div>
-<output></output><script>
-const speeds = document.querySelectorAll('#rates button');
-for (const b of speeds) b.onclick = () => {
-    for (const other of speeds) other.setAttribute('aria-pressed', other===b);
-    document.querySelector('output').value = 60/b.value + ' minutes';
-};
-speeds[1].click();
-</script>''',[('Ask about the app','/contact')])
+pod(page)
+detail(3,'''<h2>Listen in your browser</h2>
+<p>Find a show in <a href="https://podcasts.jinxd.net/search">Search</a> or browse <a href="https://podcasts.jinxd.net/shows">Shows</a>. You don’t need an iPhone to try the player.</p>
+<h2>On iPhone</h2>
+<p><a href="/podcatcher/guide#chapters">Skip intros and inserted ads</a>, <a href="/podcatcher/guide#transcript">search a transcript</a> or <a href="/podcatcher/guide#clips">share a short video clip</a>. You can also <a href="/podcatcher/guide#files">play your own audio files</a>.</p>''',
+[('Web player','https://podcasts.jinxd.net/'),('iPhone guide','/podcatcher/guide'),('Test builds','/podcatcher/guide#install')])
 detail(4,'''<h2>One round</h2><p>I play S. You add T. I add A. You add R and finish STAR. That gives you a G. Five losses spell GHOST.</p>
 <p>Tap a letter to mark a loss.</p><div class="tiles">''' + ''.join(f'<button aria-pressed="false" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\')">{letter}</button>' for letter in 'GHOST')+
 '''</div><p>I wrote the server in Swift with Vapor. The code is public, though I’m no longer maintaining the game.</p>''',

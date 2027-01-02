@@ -3,9 +3,10 @@
 def guides(page):
     page('recipes/guide', 'Recipes guide', """
 <a href="/recipes/">Recipes</a>
-<h1>From a photo to a recipe</h1>
+<h1>Using Recipes</h1>
 <p class="lead">If you’ve got a recipe in your camera roll, you can import the text instead of typing it out.</p>
-<h2>Import the photo</h2>
+<nav class="topics" aria-label="On this page"><a href="#photo">Photos</a><a href="#web">Web import</a><a href="#sharing">Share a recipe</a><a href="#lists">Cook together</a><a href="#shopping">Shopping</a></nav>
+<h2 id="photo">Import a photo</h2>
 <ol>
 <li>Open <strong>Add New</strong>. Under <strong>New Recipe</strong>, tap <strong>Choose Photo</strong>.</li>
 <li>Pick a photo with the ingredients and instructions in view. If the photo is cut off, tap <strong>Choose other photo</strong>.</li>
@@ -18,11 +19,24 @@ def guides(page):
 <p>Open your recipe and tap <strong>Make this!</strong> under the title. The instructions open full screen. If you see <strong>Save Recipe</strong> instead, save a copy to your own collection first.</p>
 <figure><img src="/assets/toast.webp" alt="Toast Hawaii with Make this! on the left below the title.">
 <figcaption>Make this! opens the cooking steps.</figcaption></figure>
-<h2>Make a shopping list</h2>
+<h2 id="web">Import a recipe from Safari</h2>
+<p>Open the page with the full recipe. Tap <strong>Share</strong> in Safari and choose Recipes. If it’s missing, check <strong>More</strong> in the app row. Recipes opens the import screen. Choose an image or <strong>No Image</strong>, select a collection when prompted and check the saved steps against the page.</p>
+<p>For a Recipe Keeper export, open Settings and choose <strong>Import recipes</strong>, then <strong>Select ZIP File</strong>. Choose the exported ZIP itself.</p>
+<h2 id="sharing">Send someone one recipe</h2>
+<ol><li>Open your saved recipe. Tap <strong>Tap to share</strong> or the collection name under <strong>Shared with</strong>.</li>
+<li>Under <strong>Share link to view this recipe</strong>, change <strong>Visibility</strong> to <strong>Public</strong>. Wait for the link to appear, then use the share sheet to send it. Anyone with the link can view it.</li>
+<li>The recipient can read it in a browser. In the app, open the public recipe and tap <strong>Save Recipe</strong>. Pick a collection. That makes a separate copy, so edits won’t change the sender’s recipe.</li></ol>
+<p>To stop sharing the original, set visibility back to <strong>Private</strong>. Copies someone already saved stay in their collection.</p>
+<h2 id="lists">Edit the same collection together</h2>
+<ol><li>Open the recipe’s sharing sheet. Under <strong>Cook Together</strong>, pick an existing list or tap <strong>Someone new</strong> and enter a name.</li>
+<li>This moves the recipe into the shared list. If the recipe was public, the old link stops working. A new list opens an invitation you can send to the people you want to cook with.</li>
+<li>The recipient opens the invitation and taps <strong>Open in App</strong>, then <strong>Join this shared recipe list</strong>. In a browser, choose <strong>Login to Join List</strong> if prompted, then <strong>Join List</strong>.</li>
+<li>Open the shared collection after it syncs. Work on the entry there to see each other’s changes. If an invitation has expired, ask the sender for a new one.</li></ol>
+<h2 id="shopping">Make a shopping list</h2>
 <ol>
 <li>Go back to <strong>Add New</strong> and tap <strong>New Shopping List</strong>. Give it a name and tap <strong>Create</strong>.</li>
 <li>Tap the plus button. Tap <strong>New Item</strong> to enter the name. Use <strong>Add notes</strong> for the amount, like 500 g, and <strong>Section</strong> for the aisle.</li>
-<li>To shop together, open the three-dot menu beside the list name and tap <strong>Invite</strong>. Share the invitation with the person you want to shop with.</li>
+<li>To shop together, open the three-dot menu beside the list name and tap <strong>Invite</strong>. Share the invitation with the person you want to shop with. They open it and tap <strong>Join this shared shopping list</strong>.</li>
 <li>Tap the circle beside an item when it’s in your basket. Tapped the wrong one? Tap the countdown to cancel.</li>
 </ol>
 <figure><img src="/assets/shopping.webp" alt="Cream under Dairy and Eggs, and strawberries under Fruit, with a circle at the right of each row.">
